@@ -20,6 +20,9 @@ in the budget you want to sync to.
 You can use your server password in `ACTUAL_PASSWORD` instead.
 If both are set, the API key is used.
 
+API keys only work for the budget they were created in.
+When using one, you may see an `Upload failure` error with `token-not-found` in the logs: you can ignore it.
+
 ## Running
 
 Requires Node.js 26 or later.
