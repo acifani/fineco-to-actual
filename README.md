@@ -11,6 +11,18 @@ so you should be able to run it as often as you want.
 
 You can choose to sync card movements, account movements, or both.
 
+## Authenticating to Actual
+
+The recommended way to authenticate is with an [API key](https://actualbudget.org/docs/api/#api-keys)
+set in `ACTUAL_API_KEY`. Create one from Settings → General → Security → API keys
+in the budget you want to sync to.
+
+You can use your server password in `ACTUAL_PASSWORD` instead.
+If both are set, the API key is used.
+
+API keys only work for the budget they were created in.
+When using one, you may see an `Upload failure` error with `token-not-found` in the logs: you can ignore it.
+
 ## Running
 
 Requires Node.js 26 or later.
