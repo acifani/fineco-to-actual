@@ -5,7 +5,7 @@ const syncBank = process.env.SYNC_FINECO_BANK_ACCOUNT === 'true';
 
 export const requiredEnv = [
   'ACTUAL_SERVER_URL',
-  'ACTUAL_PASSWORD',
+  ['ACTUAL_API_KEY', 'ACTUAL_PASSWORD'],
   'ACTUAL_BUDGET_SYNC_ID',
   ...(syncCard ? ['ACTUAL_CARD_ACCOUNT_ID'] : []),
   ...(syncBank ? ['ACTUAL_BANK_ACCOUNT_ID'] : []),
@@ -25,10 +25,22 @@ async function initActual() {
   await api.init({
     dataDir: './data',
     serverURL: process.env.ACTUAL_SERVER_URL,
-    password: process.env.ACTUAL_PASSWORD,
+    ...authConfig(),
   });
 
   await api.downloadBudget(process.env.ACTUAL_BUDGET_SYNC_ID);
+}
+
+function authConfig() {
+  const apiKey = process.env.ACTUAL_API_KEY;
+  if (!apiKey) {
+    return { password: process.env.ACTUAL_PASSWORD };
+  }
+
+  if (process.env.ACTUAL_PASSWORD) {
+    console.log('ACTUAL_API_KEY is set, ignoring ACTUAL_PASSWORD');
+  }
+  return { sessionToken: apiKey };
 }
 
 function mapMovementsToTransactions(movements) {
