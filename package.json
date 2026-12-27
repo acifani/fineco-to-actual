@@ -4,7 +4,9 @@
   "description": "Import Fineco card movements to Actual",
   "main": "fineco-to-actual.js",
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "test": "node --test"
+  },
   "keywords": [],
   "author": "Alessandro Cifani <alessandro.cifani@gmail.com>",
   "license": "MIT",
